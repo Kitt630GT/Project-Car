@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายละเอียดรถ - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        {% if car %}
+            <div class="card">
+                <h1>{{ car.brand }} {{ car.model }}</h1>
+                <p><b>ทะเบียน:</b> {{ car.plate_number }}</p>
+                <p><b>สี:</b> {{ car.color }}</p>
+                <p><b>ราคา/วัน:</b> {{ car.price_per_day }} บาท</p>
+                <p><b>สถานะ:</b> {{ car.status }}</p>
+            </div>
+
+            <h3 class="section-title">จองรถคันนี้</h3>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>วันที่รับรถ</label><br>
+                    <input type="date" id="start_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>วันที่คืนรถ</label><br>
+                    <input type="date" id="end_date" required>
+                </div>
+
+                <button type="submit">จองรถ</button>
+            </form>
+        {% else %}
+            <div class="empty-state">ไม่พบข้อมูลรถ</div>
+        {% endif %}
+
+        <a href="/cars-page" class="secondary">กลับไปรายการรถ</a>
+    </div>
+
+<script>
+document.getElementById("bookingForm")?.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("กรุณาเข้าสู่ระบบก่อน");
+        window.location.href = "/login-page";
+        return;
+    }
+
+    const start_date = document.getElementById("start_date").value;
+    const end_date = document.getElementById("end_date").value;
+
+    const res = await fetch("/bookings/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            car_id: {{ car.id }},
+            start_date: start_date,
+            end_date: end_date
+        })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+        alert("จองรถสำเร็จ");
+        window.location.href = "/bookings-page";
+    } else {
+        alert(data.detail || "จองรถไม่สำเร็จ");
+    }
+});
+</script>
+</body>
+</html>

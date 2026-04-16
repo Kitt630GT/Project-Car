@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เข้าสู่ระบบ - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>เข้าสู่ระบบ</h1>
+
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="อีเมล" required>
+        <br><br>
+        <input type="password" id="password" placeholder="รหัสผ่าน" required>
+        <br><br>
+        <button type="submit">เข้าสู่ระบบ</button>
+    </form>
+
+    <br>
+    <a href="/">กลับหน้าหลัก</a>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
+    });
+
+    const data = await res.json();
+
+    if (data.access_token) {
+        localStorage.setItem("token", data.access_token);
+        alert("เข้าสู่ระบบสำเร็จ");
+        window.location.href = "/cars-page";
+    } else {
+        alert(data.detail || "เข้าสู่ระบบไม่สำเร็จ");
+    }
+});
+</script>
+
+</body>
+</html>

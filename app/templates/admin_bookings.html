@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>จัดการการจอง - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>จัดการการจอง</h1>
+
+        {% if bookings %}
+            <div class="grid">
+                {% for booking in bookings %}
+                    <div class="card">
+                        <h3>Booking ID: {{ booking.id }}</h3>
+                        <p>User ID: {{ booking.user_id }}</p>
+                        <p>Car ID: {{ booking.car_id }}</p>
+                        <p>วันที่รับรถ: {{ booking.start_date }}</p>
+                        <p>วันที่คืนรถ: {{ booking.end_date }}</p>
+                        <p>สถานะ: {{ booking.booking_status }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>ยังไม่มีรายการจอง</p>
+        {% endif %}
+
+        <a href="/admin">กลับแดชบอร์ด</a>
+    </div>
+</body>
+</html>

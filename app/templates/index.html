@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1>🚗 CarHUB</h1>
+            <p class="subtitle">ระบบเช่ารถออนไลน์</p>
+        </div>
+    </div>
+
+    <p>เลือกเมนูเพื่อเริ่มใช้งานระบบ</p>
+
+    <div id="menu" class="menu"></div>
+</div>
+
+<script>
+const token = localStorage.getItem("token");
+const menu = document.getElementById("menu");
+
+if (token) {
+    menu.innerHTML = `
+        <a href="/cars-page">ดูรถทั้งหมด</a>
+        <a href="/bookings-page">การจองของฉัน</a>
+        <a href="/docs" class="secondary">เอกสาร API</a>
+        <button class="secondary" onclick="logout()">ออกจากระบบ</button>
+    `;
+} else {
+    menu.innerHTML = `
+        <a href="/register-page">สมัครสมาชิก</a>
+        <a href="/login-page">เข้าสู่ระบบ</a>
+        <a href="/docs" class="secondary">เอกสาร API</a>
+    `;
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    alert("ออกจากระบบแล้ว");
+    window.location.href = "/";
+}
+</script>
+</body>
+</html>

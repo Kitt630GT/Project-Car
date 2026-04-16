@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>จัดการรถ - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>จัดการรถ</h1>
+
+        {% if cars %}
+            <div class="grid">
+                {% for car in cars %}
+                    <div class="card">
+                        <h3>{{ car.brand }} {{ car.model }}</h3>
+                        <p>ทะเบียน: {{ car.plate_number }}</p>
+                        <p>ราคา/วัน: {{ car.price_per_day }} บาท</p>
+                        <p>สถานะ: {{ car.status }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>ยังไม่มีข้อมูลรถ</p>
+        {% endif %}
+
+        <a href="/admin">กลับแดชบอร์ด</a>
+    </div>
+</body>
+</html>

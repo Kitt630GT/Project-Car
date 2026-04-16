@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>การจองของฉัน - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>การจองของฉัน</h1>
+    <p class="subtitle">รายการจองรถทั้งหมดของผู้ใช้งานปัจจุบัน</p>
+
+    <div id="bookingList">
+        <p>กำลังโหลดข้อมูล...</p>
+    </div>
+
+    <a href="/" class="secondary">กลับหน้าหลัก</a>
+</div>
+
+<script>
+async function loadBookings() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("กรุณาเข้าสู่ระบบก่อน");
+        window.location.href = "/login-page";
+        return;
+    }
+
+    try {
+        const res = await fetch("/bookings/me", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const data = await res.json();
+        const container = document.getElementById("bookingList");
+
+        if (!res.ok) {
+            container.innerHTML = `<div class="empty-state">${data.detail || "โหลดข้อมูลไม่สำเร็จ"}</div>`;
+            return;
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+            container.innerHTML = `<div class="empty-state">ยังไม่มีการจอง</div>`;
+            return;
+        }
+
+        let html = "";
+
+        data.forEach(b => {
+            let badgeClass = "pending";
+            if (b.booking_status === "approved") badgeClass = "approved";
+            if (b.booking_status === "cancelled") badgeClass = "cancelled";
+
+            html += `
+                <div class="card">
+                    <h3>Booking ID: ${b.id}</h3>
+                    <p><b>Car ID:</b> ${b.car_id}</p>
+                    <p><b>วันที่รับรถ:</b> ${b.start_date}</p>
+                    <p><b>วันที่คืนรถ:</b> ${b.end_date}</p>
+                    <p><b>จำนวนวัน:</b> ${b.total_days}</p>
+                    <p><b>ราคารวม:</b> ${b.total_price} บาท</p>
+                    <span class="badge ${badgeClass}">${b.booking_status}</span>
+                </div>
+            `;
+        });
+
+        container.innerHTML = `<div class="grid">${html}</div>`;
+    } catch (error) {
+        document.getElementById("bookingList").innerHTML = `<div class="empty-state">เกิดข้อผิดพลาดในการโหลดข้อมูล</div>`;
+    }
+}
+
+loadBookings();
+</script>
+
+</body>
+</html>

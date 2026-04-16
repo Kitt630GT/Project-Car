@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>แดชบอร์ดผู้ดูแลระบบ</h1>
+        <p>จำนวนรถทั้งหมด: {{ cars|length }}</p>
+        <p>จำนวนการจองทั้งหมด: {{ bookings|length }}</p>
+
+        <div class="menu">
+            <a href="/admin/cars">จัดการรถ</a>
+            <a href="/admin/bookings">จัดการการจอง</a>
+            <a href="/">กลับหน้าหลัก</a>
+        </div>
+    </div>
+</body>
+</html>

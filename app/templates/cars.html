@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รถทั้งหมด - CarHUB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>รายการรถทั้งหมด</h1>
+        <p class="subtitle">เลือกรถที่ต้องการแล้วกดดูรายละเอียดเพื่อทำการจอง</p>
+
+        {% if cars %}
+            <div class="grid">
+                {% for car in cars %}
+                    <div class="card">
+                        <h3>{{ car.brand }} {{ car.model }}</h3>
+                        <p><b>ทะเบียน:</b> {{ car.plate_number }}</p>
+                        <p><b>สี:</b> {{ car.color }}</p>
+                        <p><b>ราคา/วัน:</b> {{ car.price_per_day }} บาท</p>
+                        <p><b>สถานะ:</b> {{ car.status }}</p>
+                        <a href="/cars-page/{{ car.id }}">ดูรายละเอียด</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                ยังไม่มีข้อมูลรถในระบบ
+            </div>
+        {% endif %}
+
+        <a href="/" class="secondary">กลับหน้าหลัก</a>
+    </div>
+</body>
+</html>
